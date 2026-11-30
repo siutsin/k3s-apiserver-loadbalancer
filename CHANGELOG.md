@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.293.19](https://github.com/siutsin/k3s-apiserver-loadbalancer/compare/v1.293.18...v1.293.19) (2026-11-30)
+
+
+### Bug Fixes
+
+* **deps:** update kubernetes monorepo to v0.37.3 ([#714](https://github.com/siutsin/k3s-apiserver-loadbalancer/issues/714)) ([4c89c7b](https://github.com/siutsin/k3s-apiserver-loadbalancer/commit/4c89c7b2ed81426a48a65c0a86ac4f219a9b2a2b))
+
 ## [1.293.18](https://github.com/siutsin/k3s-apiserver-loadbalancer/compare/v1.293.17...v1.293.18) (2026-11-23)
 
 
