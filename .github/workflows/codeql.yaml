@@ -18,14 +18,14 @@ on:
   schedule:
     - cron: '37 19 * * 1'
 
+permissions: {}
+
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
     runs-on: ubuntu-latest
     permissions:
       security-events: write
-      packages: read
-      actions: read
       contents: read
 
     strategy:
