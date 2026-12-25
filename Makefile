@@ -150,12 +150,10 @@ PLATFORMS ?= linux/arm64,linux/amd64
 BUILDX_BUILDER ?= operator-builder
 .PHONY: docker-buildx
 docker-buildx: ## Build and push docker image for the manager for cross-platform support
-	sed -e '1 s/\(^FROM\)/FROM --platform=\$$\{BUILDPLATFORM\}/; t' -e ' 1,// s//FROM --platform=\$$\{BUILDPLATFORM\}/' Dockerfile > Dockerfile.cross
 	- $(DOCKER_ENV) $(CONTAINER_TOOL) buildx create --name $(BUILDX_BUILDER)
 	$(DOCKER_ENV) $(CONTAINER_TOOL) buildx use $(BUILDX_BUILDER)
-	- $(DOCKER_ENV) $(CONTAINER_TOOL) buildx build --push --platform=$(PLATFORMS) --tag ${IMG} -f Dockerfile.cross .
+	- $(DOCKER_ENV) $(CONTAINER_TOOL) buildx build --push --platform=$(PLATFORMS) --tag ${IMG} .
 	- $(DOCKER_ENV) $(CONTAINER_TOOL) buildx rm $(BUILDX_BUILDER)
-	rm Dockerfile.cross
 
 IGNORE_NOT_FOUND ?= false
 
@@ -174,7 +172,7 @@ endef
 .PHONY: clean
 clean:
 	@echo "Cleaning up..."
-	rm -rf .cache/ dist/ cover.out Dockerfile.cross
+	rm -rf .cache/ dist/ cover.out
 	rm -rf bin/*/
 	rm -f bin/golangci-lint bin/golangci-lint-* bin/manager
 
