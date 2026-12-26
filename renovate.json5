@@ -31,10 +31,6 @@
       minimumReleaseAgeBehaviour: 'timestamp-optional',
     },
     {
-      matchPackageNames: ['dataaxiom/ghcr-cleanup-action'],
-      abandonmentThreshold: null,
-    },
-    {
       matchManagers: ['github-actions'],
       semanticCommitType: 'ci', // Action-only weeks must not ship
     },
