@@ -58,6 +58,8 @@ make undeploy
 
 ## Project Distribution
 
+If the image scan blocks a release, merge the dependency update as `fix:` to publish a new release.
+
 1. Build the installer for the image built and published in the registry:
 
     ```sh
