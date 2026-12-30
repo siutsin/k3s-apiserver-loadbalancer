@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.293.21](https://github.com/siutsin/k3s-apiserver-loadbalancer/compare/v1.293.20...v1.293.21) (2026-12-30)
+
+
+### Bug Fixes
+
+* **deps:** update otlptracegrpc to v1.48.0 [security] ([#772](https://github.com/siutsin/k3s-apiserver-loadbalancer/issues/772)) ([ea9a110](https://github.com/siutsin/k3s-apiserver-loadbalancer/commit/ea9a1100c4689228a2211f624bf2114d7f571002))
+
 ## [1.293.20](https://github.com/siutsin/k3s-apiserver-loadbalancer/compare/v1.293.19...v1.293.20) (2026-12-14)
 
 
