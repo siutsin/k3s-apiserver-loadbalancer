@@ -31,9 +31,12 @@ jobs:
   # Preserve the legacy required check until the repository ruleset names ai-review.
   claude-status:
     name: claude-status
+    if: always()
     needs: ai-review
     runs-on: ubuntu-latest
     timeout-minutes: 1
     steps:
       - name: Confirm AI review passed
-        run: "true"
+        env:
+          AI_REVIEW_RESULT: ${{ needs.ai-review.result }}
+        run: test "$AI_REVIEW_RESULT" = success
