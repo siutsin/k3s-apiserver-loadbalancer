@@ -1,4 +1,4 @@
-name: Claude Code
+name: AI Review
 
 on:
   pull_request:
@@ -15,21 +15,28 @@ concurrency:
 permissions: {}
 
 jobs:
-  claude-status:
+  ai-review:
+    name: ai-review
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    environment: automation
+    timeout-minutes: 20
     permissions:
       contents: read
-      id-token: write
-      pull-requests: write
+      pull-requests: read
     steps:
-      - name: Claude review
-        uses: siutsin/actions/claude-review@2d8d8f8232d185ba51165f6fcfc874a12294f4ee486cd0da7b4ec7ecc43cd373 # claude-review/v1.2.1
+      - name: Codex review
+        uses: siutsin/actions/ai-review@113614d50f2be71193adf7b233ff4a1b5df50ad9586bac9cfdcd9a917112766e # ai-review/v1.2.0
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          max_turns: ""
-          skip_files: lock files
-          instructions: |
-            - The operator must only flip default/kubernetes from ClusterIP to LoadBalancer, and must return update errors so the workqueue retries.
-            - Check the install YAML and RBAC.
+          providers: codex
+
+  # Preserve the legacy required check until the repository ruleset names ai-review.
+  claude-status:
+    name: claude-status
+    if: always()
+    needs: ai-review
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    steps:
+      - name: Confirm AI review passed
+        env:
+          AI_REVIEW_RESULT: ${{ needs.ai-review.result }}
+        run: test "$AI_REVIEW_RESULT" = success
