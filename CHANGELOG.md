@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.293.22](https://github.com/siutsin/k3s-apiserver-loadbalancer/compare/v1.293.21...v1.293.22) (2027-01-02)
+
+
+### Bug Fixes
+
+* scope Service cache and RBAC to default/kubernetes ([#778](https://github.com/siutsin/k3s-apiserver-loadbalancer/issues/778)) ([06236ac](https://github.com/siutsin/k3s-apiserver-loadbalancer/commit/06236acbb01855ebf64fc3dbcc055166125a6a89))
+
 ## [1.293.21](https://github.com/siutsin/k3s-apiserver-loadbalancer/compare/v1.293.20...v1.293.21) (2026-12-30)
 
 
