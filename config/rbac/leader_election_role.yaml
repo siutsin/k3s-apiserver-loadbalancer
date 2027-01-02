@@ -6,6 +6,7 @@ metadata:
     app.kubernetes.io/name: k3s-apiserver-loadbalancer
     app.kubernetes.io/managed-by: kustomize
   name: leader-election-role
+  namespace: k3s-apiserver-loadbalancer-system
 rules:
 - apiGroups:
   - coordination.k8s.io

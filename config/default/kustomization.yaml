@@ -1,5 +1,8 @@
-namespace: k3s-apiserver-loadbalancer-system
 namePrefix: k3s-apiserver-loadbalancer-
+
+# Namespaces are explicit in each manifest. A global namespace transformer
+# would also move the manager Role and RoleBinding into the manager
+# namespace, but they must stay in default where the target Service lives.
 
 resources:
 - ../rbac

@@ -7,7 +7,7 @@ metadata:
     app.kubernetes.io/version: __APP_VERSION__
     app.kubernetes.io/managed-by: kustomize
   name: controller-manager-metrics-service
-  namespace: system
+  namespace: k3s-apiserver-loadbalancer-system
 spec:
   ports:
   - name: https
